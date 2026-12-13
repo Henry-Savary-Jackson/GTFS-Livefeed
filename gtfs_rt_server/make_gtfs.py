@@ -507,8 +507,8 @@ def generate_gtfs_zip(
     ticket_types_df = getTicketTypeDataframe(workbook)
     distance_matrix_df  = getDistMatrixDataFrame(workbook)
 
-    km_zones = handle_km_zones(km_zone_df) if km_zone_df else None
-    ticket_types_dict = handle_ticket_types(ticket_types_df,km_zones) if km_zones else None
+    km_zones = handle_km_zones(km_zone_df) if km_zone_df is not None else None
+    ticket_types_dict = handle_ticket_types(ticket_types_df,km_zones) if km_zones is not None else None
 
     error = False
     df_dict = {}
@@ -688,7 +688,7 @@ def write_df_to_zipfile(zip_file, filename, df):
 
 if __name__ == "__main__":
     generate_gtfs_zip(
-        open("/home/hsj/Desktop/kzn_timetables/Google_Maps_schedules_PRASA_KZN Final(17).xlsx", "rb"),
+        open("/home/hsj/Downloads/Google_Maps_schedules_latest_PRASA_Western_Cape_with_PH (1).xlsx", "rb"),
         "./gtfs.zip",
         "./server_files/global/gtfs-validator-6.0.0-cli.jar",
         "server_files/shared_private/result",
